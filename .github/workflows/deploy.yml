@@ -16,10 +16,6 @@ permissions:
 jobs: 
   build: 
     runs-on: ubuntu-latest
-
-    environment:
-      name: github-pages
-      url: https://kodevx.github.io/occulto/
   
     steps:
     - name: Checkout the Repository
@@ -46,6 +42,18 @@ jobs:
       with: 
         path: ./dist
 
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: https://kodevx.github.io/occulto/
+
+    steps:
     - name: Deploy to GitHub Pages
       id: deployment
       uses: actions/deploy-pages@v4
